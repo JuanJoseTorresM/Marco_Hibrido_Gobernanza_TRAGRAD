@@ -1,0 +1,1149 @@
+{
+  "baseline": {
+    "accuracy": 0.5967179285609001,
+    "f1_score": 0.4083044982698962,
+    "auroc": 0.6656227576470868,
+    "auprc": 0.3177128518429832,
+    "confusion_matrix": [
+      [
+        9313,
+        6769
+      ],
+      [
+        1439,
+        2832
+      ]
+    ],
+    "n_samples": 20353
+  },
+  "federated": {
+    "round": 8,
+    "loss": 0.638817451181549,
+    "accuracy": 0.5939173586203508,
+    "f1_score": 0.40943193997856375,
+    "auroc": 0.6647410961109493,
+    "auprc": 0.317474733212633
+  },
+  "dp_by_epsilon": {
+    "1.0": {
+      "round": 4,
+      "loss": 0.580612946249534,
+      "accuracy": 0.7901537856827003,
+      "f1_score": 0.0,
+      "auroc": 0.6253385358711387,
+      "auprc": 0.2724019345873213,
+      "avg_epsilon_per_client": 0.9952053867638277
+    },
+    "5.0": {
+      "round": 4,
+      "loss": 0.6657052158647536,
+      "accuracy": 0.7901537856827003,
+      "f1_score": 0.0,
+      "auroc": 0.6464438311951414,
+      "auprc": 0.2937467670766767,
+      "avg_epsilon_per_client": 4.99598107130321
+    }
+  },
+  "fairness_audit": {
+    "experiment": "fairness_audit_intersectional",
+    "n_test_samples": 20353,
+    "audits": [
+      {
+        "model_name": "Baseline Centralizado",
+        "overall": {
+          "accuracy": 0.5925907728590379,
+          "auroc": 0.6657558775033514,
+          "f1_score": 0.4076296613801972
+        },
+        "audits_per_attribute": {
+          "race": {
+            "attribute": "race",
+            "by_group": {
+              "selection_rate": {
+                "AfricanAmerican": 0.4768993839835729,
+                "Asian": 0.48148148148148145,
+                "Caucasian": 0.47714042775851917,
+                "Hispanic": 0.4961832061068702,
+                "Other": 0.49146757679180886
+              },
+              "accuracy": {
+                "AfricanAmerican": 0.5929158110882957,
+                "Asian": 0.5767195767195767,
+                "Caucasian": 0.5931061547517823,
+                "Hispanic": 0.5954198473282443,
+                "Other": 0.5802047781569966
+              },
+              "precision": {
+                "AfricanAmerican": 0.30893433799784714,
+                "Asian": 0.27472527472527475,
+                "Caucasian": 0.2886908841672378,
+                "Hispanic": 0.3128205128205128,
+                "Other": 0.3020833333333333
+              },
+              "recall (TPR)": {
+                "AfricanAmerican": 0.6552511415525114,
+                "Asian": 0.6410256410256411,
+                "Caucasian": 0.6711281070745698,
+                "Hispanic": 0.7093023255813954,
+                "Other": 0.6590909090909091
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4779148037144401,
+              "accuracy": 0.5925907728590379,
+              "precision": 0.29330728898941094,
+              "recall (TPR)": 0.6679934441582768
+            },
+            "differences": {
+              "selection_rate": 0.019283822123297323,
+              "accuracy": 0.018700270608667524,
+              "precision": 0.03809523809523807,
+              "recall (TPR)": 0.06827668455575431
+            },
+            "ratios": {
+              "selection_rate": 0.9611356815668931,
+              "accuracy": 0.968593135259802,
+              "precision": 0.8782201405152226,
+              "recall (TPR)": 0.9037410676754939
+            },
+            "demographic_parity_difference": 0.019283822123297323,
+            "equalized_odds_difference": 0.06827668455575431
+          },
+          "gender": {
+            "attribute": "gender",
+            "by_group": {
+              "selection_rate": {
+                "Female": 0.47885017738560903,
+                "Male": 0.47681623931623934
+              },
+              "accuracy": {
+                "Female": 0.5893750568543619,
+                "Male": 0.5963675213675214
+              },
+              "precision": {
+                "Female": 0.28970364741641336,
+                "Male": 0.29755769661662557
+              },
+              "recall (TPR)": {
+                "Female": 0.6630434782608695,
+                "Male": 0.6737696600710299
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4779148037144401,
+              "accuracy": 0.5925907728590379,
+              "precision": 0.29330728898941094,
+              "recall (TPR)": 0.6679934441582768
+            },
+            "differences": {
+              "selection_rate": 0.0020339380693696896,
+              "accuracy": 0.006992464513159491,
+              "precision": 0.00785404920021221,
+              "recall (TPR)": 0.010726181810160385
+            },
+            "ratios": {
+              "selection_rate": 0.9957524541799808,
+              "accuracy": 0.9882749072298149,
+              "precision": 0.9736049536291062,
+              "recall (TPR)": 0.9840803431115768
+            },
+            "demographic_parity_difference": 0.0020339380693696896,
+            "equalized_odds_difference": 0.010726181810160385
+          },
+          "region": {
+            "attribute": "region",
+            "by_group": {
+              "selection_rate": {
+                "Centro": 0.4689293326774881,
+                "Norte": 0.47780967100905275,
+                "Occidente": 0.49254226052369904,
+                "Oriente": 0.4825903026358607,
+                "Sur": 0.47702888583218706
+              },
+              "accuracy": {
+                "Centro": 0.5976389572060994,
+                "Norte": 0.5904173106646059,
+                "Occidente": 0.5866755054690089,
+                "Oriente": 0.5850959973966807,
+                "Sur": 0.5980742778541953
+              },
+              "precision": {
+                "Centro": 0.2874125874125874,
+                "Norte": 0.2980591497227357,
+                "Occidente": 0.2860026917900404,
+                "Oriente": 0.2899527983816588,
+                "Sur": 0.3062283737024221
+              },
+              "recall (TPR)": {
+                "Centro": 0.6639741518578353,
+                "Norte": 0.6574923547400612,
+                "Occidente": 0.6955810147299509,
+                "Oriente": 0.6595092024539877,
+                "Sur": 0.6730038022813688
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4779148037144401,
+              "accuracy": 0.5925907728590379,
+              "precision": 0.29330728898941094,
+              "recall (TPR)": 0.6679934441582768
+            },
+            "differences": {
+              "selection_rate": 0.02361292784621094,
+              "accuracy": 0.01297828045751459,
+              "precision": 0.02022568191238172,
+              "recall (TPR)": 0.03808865998988975
+            },
+            "ratios": {
+              "selection_rate": 0.9520590825625718,
+              "accuracy": 0.9782998852515797,
+              "precision": 0.9339522929640868,
+              "recall (TPR)": 0.9452419499910055
+            },
+            "demographic_parity_difference": 0.02361292784621094,
+            "equalized_odds_difference": 0.03808865998988975
+          },
+          "stratum": {
+            "attribute": "stratum",
+            "by_group": {
+              "selection_rate": {
+                "1": 0.47348767737117253,
+                "2": 0.4780228136882129,
+                "3": 0.4703038674033149,
+                "4": 0.48011599005799505,
+                "5": 0.5118191161356629,
+                "6": 0.5171821305841925
+              },
+              "accuracy": {
+                "1": 0.5957181976599453,
+                "2": 0.5878326996197719,
+                "3": 0.599274861878453,
+                "4": 0.5944490472245236,
+                "5": 0.5714285714285714,
+                "6": 0.5859106529209622
+              },
+              "precision": {
+                "1": 0.29652996845425866,
+                "2": 0.2949411390391346,
+                "3": 0.28854625550660795,
+                "4": 0.2916307161345988,
+                "5": 0.28112449799196787,
+                "6": 0.32558139534883723
+              },
+              "recall (TPR)": {
+                "1": 0.6635294117647059,
+                "2": 0.6523574947220268,
+                "3": 0.6723695466210436,
+                "4": 0.6814516129032258,
+                "5": 0.7035175879396985,
+                "6": 0.7205882352941176
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4779148037144401,
+              "accuracy": 0.5925907728590379,
+              "precision": 0.29330728898941094,
+              "recall (TPR)": 0.6679934441582768
+            },
+            "differences": {
+              "selection_rate": 0.046878263180877566,
+              "accuracy": 0.027846290449881628,
+              "precision": 0.04445689735686936,
+              "recall (TPR)": 0.06823074057209089
+            },
+            "ratios": {
+              "selection_rate": 0.9093583084010939,
+              "accuracy": 0.95353335802774,
+              "precision": 0.8634538152610441,
+              "recall (TPR)": 0.9053124416550575
+            },
+            "demographic_parity_difference": 0.046878263180877566,
+            "equalized_odds_difference": 0.06823074057209089
+          }
+        },
+        "intersectional": [
+          {
+            "intersection": "race × stratum",
+            "by_group": {
+              "AfricanAmerican × 1": {
+                "n": 802,
+                "selection_rate": 0.49002493765586036,
+                "accuracy": 0.5798004987531172,
+                "recall": 0.6538461538461539,
+                "true_prevalence": 0.22693266832917705
+              },
+              "AfricanAmerican × 2": {
+                "n": 1244,
+                "selection_rate": 0.4782958199356913,
+                "accuracy": 0.5940514469453376,
+                "recall": 0.65625,
+                "true_prevalence": 0.2315112540192926
+              },
+              "AfricanAmerican × 3": {
+                "n": 1088,
+                "selection_rate": 0.45128676470588236,
+                "accuracy": 0.5974264705882353,
+                "recall": 0.6167400881057269,
+                "true_prevalence": 0.20863970588235295
+              },
+              "AfricanAmerican × 4": {
+                "n": 468,
+                "selection_rate": 0.4722222222222222,
+                "accuracy": 0.6196581196581197,
+                "recall": 0.6972477064220184,
+                "true_prevalence": 0.2329059829059829
+              },
+              "AfricanAmerican × 5": {
+                "n": 175,
+                "selection_rate": 0.5485714285714286,
+                "accuracy": 0.5542857142857143,
+                "recall": 0.75,
+                "true_prevalence": 0.2057142857142857
+              },
+              "AfricanAmerican × 6": {
+                "n": 119,
+                "selection_rate": 0.5210084033613446,
+                "accuracy": 0.5798319327731093,
+                "recall": 0.6764705882352942,
+                "true_prevalence": 0.2857142857142857
+              },
+              "Asian × 2": {
+                "n": 69,
+                "selection_rate": 0.5652173913043478,
+                "accuracy": 0.4492753623188406,
+                "recall": 0.5333333333333333,
+                "true_prevalence": 0.21739130434782608
+              },
+              "Asian × 3": {
+                "n": 57,
+                "selection_rate": 0.42105263157894735,
+                "accuracy": 0.7368421052631579,
+                "recall": 0.8461538461538461,
+                "true_prevalence": 0.22807017543859648
+              },
+              "Caucasian × 1": {
+                "n": 3002,
+                "selection_rate": 0.46902065289806794,
+                "accuracy": 0.5986009327115257,
+                "recall": 0.6650406504065041,
+                "true_prevalence": 0.20486342438374416
+              },
+              "Caucasian × 2": {
+                "n": 4931,
+                "selection_rate": 0.47353477996349624,
+                "accuracy": 0.588927195295072,
+                "recall": 0.6475095785440613,
+                "true_prevalence": 0.21172176029203002
+              },
+              "Caucasian × 3": {
+                "n": 4386,
+                "selection_rate": 0.47674418604651164,
+                "accuracy": 0.5978112175102599,
+                "recall": 0.6868571428571428,
+                "true_prevalence": 0.1994984040127679
+              },
+              "Caucasian × 4": {
+                "n": 1801,
+                "selection_rate": 0.4830649639089395,
+                "accuracy": 0.5896724042198779,
+                "recall": 0.6855524079320113,
+                "true_prevalence": 0.1960022209883398
+              },
+              "Caucasian × 5": {
+                "n": 731,
+                "selection_rate": 0.4993160054719562,
+                "accuracy": 0.5800273597811217,
+                "recall": 0.6883116883116883,
+                "true_prevalence": 0.2106703146374829
+              },
+              "Caucasian × 6": {
+                "n": 438,
+                "selection_rate": 0.5159817351598174,
+                "accuracy": 0.591324200913242,
+                "recall": 0.7422680412371134,
+                "true_prevalence": 0.22146118721461186
+              },
+              "Hispanic × 1": {
+                "n": 68,
+                "selection_rate": 0.4852941176470588,
+                "accuracy": 0.6029411764705882,
+                "recall": 0.75,
+                "true_prevalence": 0.17647058823529413
+              },
+              "Hispanic × 2": {
+                "n": 146,
+                "selection_rate": 0.5068493150684932,
+                "accuracy": 0.6164383561643836,
+                "recall": 0.7368421052631579,
+                "true_prevalence": 0.2602739726027397
+              },
+              "Hispanic × 3": {
+                "n": 98,
+                "selection_rate": 0.46938775510204084,
+                "accuracy": 0.5816326530612245,
+                "recall": 0.631578947368421,
+                "true_prevalence": 0.19387755102040816
+              },
+              "Hispanic × 4": {
+                "n": 47,
+                "selection_rate": 0.425531914893617,
+                "accuracy": 0.6382978723404256,
+                "recall": 0.6363636363636364,
+                "true_prevalence": 0.23404255319148937
+              },
+              "Other × 1": {
+                "n": 116,
+                "selection_rate": 0.5,
+                "accuracy": 0.6206896551724138,
+                "recall": 0.6944444444444444,
+                "true_prevalence": 0.3103448275862069
+              },
+              "Other × 2": {
+                "n": 185,
+                "selection_rate": 0.5405405405405406,
+                "accuracy": 0.5459459459459459,
+                "recall": 0.7222222222222222,
+                "true_prevalence": 0.1945945945945946
+              },
+              "Other × 3": {
+                "n": 163,
+                "selection_rate": 0.44171779141104295,
+                "accuracy": 0.6134969325153374,
+                "recall": 0.6285714285714286,
+                "true_prevalence": 0.2147239263803681
+              },
+              "Other × 4": {
+                "n": 77,
+                "selection_rate": 0.4675324675324675,
+                "accuracy": 0.5454545454545454,
+                "recall": 0.5263157894736842,
+                "true_prevalence": 0.24675324675324675
+              },
+              "Other × 5": {
+                "n": 33,
+                "selection_rate": 0.48484848484848486,
+                "accuracy": 0.5454545454545454,
+                "recall": 0.6,
+                "true_prevalence": 0.15151515151515152
+              }
+            },
+            "max_selection_rate_diff": 0.14416475972540044
+          },
+          {
+            "intersection": "gender × region",
+            "by_group": {
+              "Female × Centro": {
+                "n": 3288,
+                "selection_rate": 0.4650243309002433,
+                "accuracy": 0.5988442822384428,
+                "recall": 0.6590909090909091,
+                "true_prevalence": 0.20072992700729927
+              },
+              "Female × Norte": {
+                "n": 2477,
+                "selection_rate": 0.48082357690754945,
+                "accuracy": 0.5849818328623335,
+                "recall": 0.6489945155393053,
+                "true_prevalence": 0.2208316511909568
+              },
+              "Female × Occidente": {
+                "n": 1659,
+                "selection_rate": 0.484629294755877,
+                "accuracy": 0.5901145268233876,
+                "recall": 0.691358024691358,
+                "true_prevalence": 0.19529837251356238
+              },
+              "Female × Oriente": {
+                "n": 1614,
+                "selection_rate": 0.5006195786864932,
+                "accuracy": 0.5656753407682775,
+                "recall": 0.6532951289398281,
+                "true_prevalence": 0.21623296158612143
+              },
+              "Female × Sur": {
+                "n": 1955,
+                "selection_rate": 0.47672634271099745,
+                "accuracy": 0.5979539641943734,
+                "recall": 0.6738095238095239,
+                "true_prevalence": 0.21483375959079284
+              },
+              "Male × Centro": {
+                "n": 2811,
+                "selection_rate": 0.4734969761650658,
+                "accuracy": 0.5962290999644255,
+                "recall": 0.6695501730103807,
+                "true_prevalence": 0.2056207755247243
+              },
+              "Male × Norte": {
+                "n": 2052,
+                "selection_rate": 0.47417153996101363,
+                "accuracy": 0.5969785575048733,
+                "recall": 0.6682027649769585,
+                "true_prevalence": 0.21150097465886938
+              },
+              "Male × Occidente": {
+                "n": 1358,
+                "selection_rate": 0.5022091310751104,
+                "accuracy": 0.5824742268041238,
+                "recall": 0.7003484320557491,
+                "true_prevalence": 0.211340206185567
+              },
+              "Male × Oriente": {
+                "n": 1459,
+                "selection_rate": 0.46264564770390676,
+                "accuracy": 0.6065798492117889,
+                "recall": 0.6666666666666666,
+                "true_prevalence": 0.20767649074708705
+              },
+              "Male × Sur": {
+                "n": 1680,
+                "selection_rate": 0.4773809523809524,
+                "accuracy": 0.5982142857142857,
+                "recall": 0.6720867208672087,
+                "true_prevalence": 0.21964285714285714
+              }
+            },
+            "max_selection_rate_diff": 0.03956348337120369
+          }
+        ]
+      },
+      {
+        "model_name": "Federado sin DP",
+        "overall": {
+          "accuracy": 0.5928364368889107,
+          "auroc": 0.6647311377818976,
+          "f1_score": 0.40937923170123297
+        },
+        "audits_per_attribute": {
+          "race": {
+            "attribute": "race",
+            "by_group": {
+              "selection_rate": {
+                "AfricanAmerican": 0.48357289527720737,
+                "Asian": 0.4656084656084656,
+                "Caucasian": 0.478186931781019,
+                "Hispanic": 0.4961832061068702,
+                "Other": 0.4812286689419795
+              },
+              "accuracy": {
+                "AfricanAmerican": 0.5903490759753593,
+                "Asian": 0.5608465608465608,
+                "Caucasian": 0.5941526587742821,
+                "Hispanic": 0.5903307888040712,
+                "Other": 0.5870307167235495
+              },
+              "precision": {
+                "AfricanAmerican": 0.3089171974522293,
+                "Asian": 0.25,
+                "Caucasian": 0.29024757215155245,
+                "Hispanic": 0.3076923076923077,
+                "Other": 0.3049645390070922
+              },
+              "recall (TPR)": {
+                "AfricanAmerican": 0.6643835616438356,
+                "Asian": 0.5641025641025641,
+                "Caucasian": 0.6762268961121733,
+                "Hispanic": 0.6976744186046512,
+                "Other": 0.6515151515151515
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4795361863116003,
+              "accuracy": 0.5928364368889107,
+              "precision": 0.2942622950819672,
+              "recall (TPR)": 0.6724420510419106
+            },
+            "differences": {
+              "selection_rate": 0.03057474049840464,
+              "accuracy": 0.03330609792772132,
+              "precision": 0.058917197452229286,
+              "recall (TPR)": 0.13357185450208708
+            },
+            "ratios": {
+              "selection_rate": 0.9383801383801383,
+              "accuracy": 0.9439435346524734,
+              "precision": 0.8092783505154639,
+              "recall (TPR)": 0.8085470085470086
+            },
+            "demographic_parity_difference": 0.03057474049840464,
+            "equalized_odds_difference": 0.13357185450208708
+          },
+          "gender": {
+            "attribute": "gender",
+            "by_group": {
+              "selection_rate": {
+                "Female": 0.48121531883926133,
+                "Male": 0.4775641025641026
+              },
+              "accuracy": {
+                "Female": 0.5893750568543619,
+                "Male": 0.5969017094017094
+              },
+              "precision": {
+                "Female": 0.29073724007561436,
+                "Male": 0.29843400447427293
+              },
+              "recall (TPR)": {
+                "Female": 0.668695652173913,
+                "Male": 0.6768138001014713
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4795361863116003,
+              "accuracy": 0.5928364368889107,
+              "precision": 0.2942622950819672,
+              "recall (TPR)": 0.6724420510419106
+            },
+            "differences": {
+              "selection_rate": 0.003651216275158742,
+              "accuracy": 0.007526652547347523,
+              "precision": 0.007696764398658573,
+              "recall (TPR)": 0.008118147927558272
+            },
+            "ratios": {
+              "selection_rate": 0.992412510300034,
+              "accuracy": 0.9873904657520721,
+              "precision": 0.9742094926071936,
+              "recall (TPR)": 0.9880053451535102
+            },
+            "demographic_parity_difference": 0.003651216275158742,
+            "equalized_odds_difference": 0.008118147927558272
+          },
+          "region": {
+            "attribute": "region",
+            "by_group": {
+              "selection_rate": {
+                "Centro": 0.47434005574684374,
+                "Norte": 0.48023846323691766,
+                "Occidente": 0.48823334438183624,
+                "Oriente": 0.47868532378782946,
+                "Sur": 0.48088033012379644
+              },
+              "accuracy": {
+                "Centro": 0.5935399245777997,
+                "Norte": 0.5928461028924707,
+                "Occidente": 0.5989393437189261,
+                "Oriente": 0.5831435079726651,
+                "Sur": 0.5947730398899588
+              },
+              "precision": {
+                "Centro": 0.2855167646042171,
+                "Norte": 0.30160919540229886,
+                "Occidente": 0.296673455532926,
+                "Oriente": 0.28619986403806935,
+                "Sur": 0.30434782608695654
+              },
+              "recall (TPR)": {
+                "Centro": 0.6672051696284329,
+                "Norte": 0.6687054026503568,
+                "Occidente": 0.7152209492635024,
+                "Oriente": 0.6457055214723927,
+                "Sur": 0.6742712294043093
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4795361863116003,
+              "accuracy": 0.5928364368889107,
+              "precision": 0.2942622950819672,
+              "recall (TPR)": 0.6724420510419106
+            },
+            "differences": {
+              "selection_rate": 0.013893288634992507,
+              "accuracy": 0.015795835746260978,
+              "precision": 0.018831061482739442,
+              "recall (TPR)": 0.06951542779110975
+            },
+            "ratios": {
+              "selection_rate": 0.9715437530130534,
+              "accuracy": 0.9736269859178366,
+              "precision": 0.938126512270999,
+              "recall (TPR)": 0.9028056604568236
+            },
+            "demographic_parity_difference": 0.013893288634992507,
+            "equalized_odds_difference": 0.06951542779110975
+          },
+          "stratum": {
+            "attribute": "stratum",
+            "by_group": {
+              "selection_rate": {
+                "1": 0.4772218073188947,
+                "2": 0.4786311787072243,
+                "3": 0.4715124309392265,
+                "4": 0.4768019884009942,
+                "5": 0.5292908530318602,
+                "6": 0.5137457044673539
+              },
+              "accuracy": {
+                "1": 0.5969629076425192,
+                "2": 0.5899619771863118,
+                "3": 0.5956491712707183,
+                "4": 0.6019055509527754,
+                "5": 0.5621788283658787,
+                "6": 0.5824742268041238
+              },
+              "precision": {
+                "1": 0.2994261867501304,
+                "2": 0.2974261201143947,
+                "3": 0.28524350054924935,
+                "4": 0.29800173761946136,
+                "5": 0.2796116504854369,
+                "6": 0.3210702341137124
+              },
+              "recall (TPR)": {
+                "1": 0.6752941176470588,
+                "2": 0.6586910626319493,
+                "3": 0.6663815226689478,
+                "4": 0.6915322580645161,
+                "5": 0.7236180904522613,
+                "6": 0.7058823529411765
+              }
+            },
+            "overall": {
+              "selection_rate": 0.4795361863116003,
+              "accuracy": 0.5928364368889107,
+              "precision": 0.2942622950819672,
+              "recall (TPR)": 0.6724420510419106
+            },
+            "differences": {
+              "selection_rate": 0.057778422092633674,
+              "accuracy": 0.03972672258689669,
+              "precision": 0.04145858362827548,
+              "recall (TPR)": 0.06492702782031201
+            },
+            "ratios": {
+              "selection_rate": 0.8908380491337232,
+              "accuracy": 0.933998411338769,
+              "precision": 0.870873786407767,
+              "recall (TPR)": 0.9102744546094299
+            },
+            "demographic_parity_difference": 0.057778422092633674,
+            "equalized_odds_difference": 0.06492702782031201
+          }
+        },
+        "intersectional": [
+          {
+            "intersection": "race × stratum",
+            "by_group": {
+              "AfricanAmerican × 1": {
+                "n": 802,
+                "selection_rate": 0.4937655860349127,
+                "accuracy": 0.5860349127182045,
+                "recall": 0.6758241758241759,
+                "true_prevalence": 0.22693266832917705
+              },
+              "AfricanAmerican × 2": {
+                "n": 1244,
+                "selection_rate": 0.48633440514469456,
+                "accuracy": 0.5908360128617364,
+                "recall": 0.6666666666666666,
+                "true_prevalence": 0.2315112540192926
+              },
+              "AfricanAmerican × 3": {
+                "n": 1088,
+                "selection_rate": 0.46047794117647056,
+                "accuracy": 0.5882352941176471,
+                "recall": 0.6167400881057269,
+                "true_prevalence": 0.20863970588235295
+              },
+              "AfricanAmerican × 4": {
+                "n": 468,
+                "selection_rate": 0.47649572649572647,
+                "accuracy": 0.6153846153846154,
+                "recall": 0.6972477064220184,
+                "true_prevalence": 0.2329059829059829
+              },
+              "AfricanAmerican × 5": {
+                "n": 175,
+                "selection_rate": 0.5485714285714286,
+                "accuracy": 0.5542857142857143,
+                "recall": 0.75,
+                "true_prevalence": 0.2057142857142857
+              },
+              "AfricanAmerican × 6": {
+                "n": 119,
+                "selection_rate": 0.5294117647058824,
+                "accuracy": 0.5882352941176471,
+                "recall": 0.7058823529411765,
+                "true_prevalence": 0.2857142857142857
+              },
+              "Asian × 2": {
+                "n": 69,
+                "selection_rate": 0.5362318840579711,
+                "accuracy": 0.4492753623188406,
+                "recall": 0.4666666666666667,
+                "true_prevalence": 0.21739130434782608
+              },
+              "Asian × 3": {
+                "n": 57,
+                "selection_rate": 0.3508771929824561,
+                "accuracy": 0.7368421052631579,
+                "recall": 0.6923076923076923,
+                "true_prevalence": 0.22807017543859648
+              },
+              "Caucasian × 1": {
+                "n": 3002,
+                "selection_rate": 0.47335109926715524,
+                "accuracy": 0.5989340439706862,
+                "recall": 0.6764227642276422,
+                "true_prevalence": 0.20486342438374416
+              },
+              "Caucasian × 2": {
+                "n": 4931,
+                "selection_rate": 0.47333198134252685,
+                "accuracy": 0.5919691746096126,
+                "recall": 0.6542145593869731,
+                "true_prevalence": 0.21172176029203002
+              },
+              "Caucasian × 3": {
+                "n": 4386,
+                "selection_rate": 0.47651618787049704,
+                "accuracy": 0.5962152302781578,
+                "recall": 0.6822857142857143,
+                "true_prevalence": 0.1994984040127679
+              },
+              "Caucasian × 4": {
+                "n": 1801,
+                "selection_rate": 0.47751249305941146,
+                "accuracy": 0.600777345918934,
+                "recall": 0.6997167138810199,
+                "true_prevalence": 0.1960022209883398
+              },
+              "Caucasian × 5": {
+                "n": 731,
+                "selection_rate": 0.5225718194254446,
+                "accuracy": 0.5677154582763337,
+                "recall": 0.7142857142857143,
+                "true_prevalence": 0.2106703146374829
+              },
+              "Caucasian × 6": {
+                "n": 438,
+                "selection_rate": 0.5114155251141552,
+                "accuracy": 0.5821917808219178,
+                "recall": 0.711340206185567,
+                "true_prevalence": 0.22146118721461186
+              },
+              "Hispanic × 1": {
+                "n": 68,
+                "selection_rate": 0.45588235294117646,
+                "accuracy": 0.6029411764705882,
+                "recall": 0.6666666666666666,
+                "true_prevalence": 0.17647058823529413
+              },
+              "Hispanic × 2": {
+                "n": 146,
+                "selection_rate": 0.5136986301369864,
+                "accuracy": 0.6095890410958904,
+                "recall": 0.7368421052631579,
+                "true_prevalence": 0.2602739726027397
+              },
+              "Hispanic × 3": {
+                "n": 98,
+                "selection_rate": 0.46938775510204084,
+                "accuracy": 0.5816326530612245,
+                "recall": 0.631578947368421,
+                "true_prevalence": 0.19387755102040816
+              },
+              "Hispanic × 4": {
+                "n": 47,
+                "selection_rate": 0.48936170212765956,
+                "accuracy": 0.574468085106383,
+                "recall": 0.6363636363636364,
+                "true_prevalence": 0.23404255319148937
+              },
+              "Other × 1": {
+                "n": 116,
+                "selection_rate": 0.49137931034482757,
+                "accuracy": 0.6293103448275862,
+                "recall": 0.6944444444444444,
+                "true_prevalence": 0.3103448275862069
+              },
+              "Other × 2": {
+                "n": 185,
+                "selection_rate": 0.518918918918919,
+                "accuracy": 0.5675675675675675,
+                "recall": 0.7222222222222222,
+                "true_prevalence": 0.1945945945945946
+              },
+              "Other × 3": {
+                "n": 163,
+                "selection_rate": 0.4539877300613497,
+                "accuracy": 0.588957055214724,
+                "recall": 0.6,
+                "true_prevalence": 0.2147239263803681
+              },
+              "Other × 4": {
+                "n": 77,
+                "selection_rate": 0.42857142857142855,
+                "accuracy": 0.5844155844155844,
+                "recall": 0.5263157894736842,
+                "true_prevalence": 0.24675324675324675
+              },
+              "Other × 5": {
+                "n": 33,
+                "selection_rate": 0.48484848484848486,
+                "accuracy": 0.5454545454545454,
+                "recall": 0.6,
+                "true_prevalence": 0.15151515151515152
+              }
+            },
+            "max_selection_rate_diff": 0.19769423558897248
+          },
+          {
+            "intersection": "gender × region",
+            "by_group": {
+              "Female × Centro": {
+                "n": 3288,
+                "selection_rate": 0.4708029197080292,
+                "accuracy": 0.5954987834549879,
+                "recall": 0.6651515151515152,
+                "true_prevalence": 0.20072992700729927
+              },
+              "Female × Norte": {
+                "n": 2477,
+                "selection_rate": 0.48284214775938633,
+                "accuracy": 0.5886152603956399,
+                "recall": 0.6617915904936015,
+                "true_prevalence": 0.2208316511909568
+              },
+              "Female × Occidente": {
+                "n": 1659,
+                "selection_rate": 0.47860156720916214,
+                "accuracy": 0.6045810729355033,
+                "recall": 0.7129629629629629,
+                "true_prevalence": 0.19529837251356238
+              },
+              "Female × Oriente": {
+                "n": 1614,
+                "selection_rate": 0.5,
+                "accuracy": 0.5600991325898389,
+                "recall": 0.6389684813753582,
+                "true_prevalence": 0.21623296158612143
+              },
+              "Female × Sur": {
+                "n": 1955,
+                "selection_rate": 0.4833759590792839,
+                "accuracy": 0.591304347826087,
+                "recall": 0.6738095238095239,
+                "true_prevalence": 0.21483375959079284
+              },
+              "Male × Centro": {
+                "n": 2811,
+                "selection_rate": 0.47847741017431517,
+                "accuracy": 0.5912486659551761,
+                "recall": 0.6695501730103807,
+                "true_prevalence": 0.2056207755247243
+              },
+              "Male × Norte": {
+                "n": 2052,
+                "selection_rate": 0.4770955165692008,
+                "accuracy": 0.597953216374269,
+                "recall": 0.6774193548387096,
+                "true_prevalence": 0.21150097465886938
+              },
+              "Male × Occidente": {
+                "n": 1358,
+                "selection_rate": 0.5,
+                "accuracy": 0.5920471281296024,
+                "recall": 0.7177700348432056,
+                "true_prevalence": 0.211340206185567
+              },
+              "Male × Oriente": {
+                "n": 1459,
+                "selection_rate": 0.455106237148732,
+                "accuracy": 0.6086360520904729,
+                "recall": 0.6534653465346535,
+                "true_prevalence": 0.20767649074708705
+              },
+              "Male × Sur": {
+                "n": 1680,
+                "selection_rate": 0.4779761904761905,
+                "accuracy": 0.5988095238095238,
+                "recall": 0.6747967479674797,
+                "true_prevalence": 0.21964285714285714
+              }
+            },
+            "max_selection_rate_diff": 0.044893762851268004
+          }
+        ]
+      }
+    ]
+  },
+  "biases_detected": [
+    {
+      "model": "Federado sin DP",
+      "attribute": "race",
+      "metric": "equalized_odds_difference",
+      "value": 0.13357185450208708
+    },
+    {
+      "model": "Federado sin DP",
+      "attribute": "race × stratum",
+      "metric": "max_selection_rate_diff",
+      "value": 0.19769423558897248
+    }
+  ],
+  "shap": {
+    "n_background": 100,
+    "n_explained": 200,
+    "top_features": [
+      {
+        "rank": 1,
+        "feature": "num_lab_procedures",
+        "mean_abs_shap": 0.02796534275431902
+      },
+      {
+        "rank": 2,
+        "feature": "number_diagnoses",
+        "mean_abs_shap": 0.02669654884170149
+      },
+      {
+        "rank": 3,
+        "feature": "num_medications",
+        "mean_abs_shap": 0.020798211655433246
+      },
+      {
+        "rank": 4,
+        "feature": "time_in_hospital",
+        "mean_abs_shap": 0.01880396014696755
+      },
+      {
+        "rank": 5,
+        "feature": "number_inpatient",
+        "mean_abs_shap": 0.013819710625284974
+      },
+      {
+        "rank": 6,
+        "feature": "number_emergency",
+        "mean_abs_shap": 0.01055459536921261
+      },
+      {
+        "rank": 7,
+        "feature": "number_outpatient",
+        "mean_abs_shap": 0.006527018721889495
+      },
+      {
+        "rank": 8,
+        "feature": "num_procedures",
+        "mean_abs_shap": 0.005413362387311129
+      },
+      {
+        "rank": 9,
+        "feature": "medical_specialty_Unknown",
+        "mean_abs_shap": 0.002773122662114069
+      },
+      {
+        "rank": 10,
+        "feature": "age_[40-50)",
+        "mean_abs_shap": 0.0022198370849994815
+      },
+      {
+        "rank": 11,
+        "feature": "age_[20-30)",
+        "mean_abs_shap": 0.0022110912383834012
+      },
+      {
+        "rank": 12,
+        "feature": "diabetesMed_Yes",
+        "mean_abs_shap": 0.002162234835971461
+      },
+      {
+        "rank": 13,
+        "feature": "admission_type_id_Emergency",
+        "mean_abs_shap": 0.0019859547997425593
+      },
+      {
+        "rank": 14,
+        "feature": "admission_type_id_Urgent",
+        "mean_abs_shap": 0.0018209659781888222
+      },
+      {
+        "rank": 15,
+        "feature": "age_[10-20)",
+        "mean_abs_shap": 0.0017264742887720492
+      },
+      {
+        "rank": 16,
+        "feature": "medical_specialty_Emergency/Trauma",
+        "mean_abs_shap": 0.0016601148777174264
+      },
+      {
+        "rank": 17,
+        "feature": "medical_specialty_Family/GeneralPractice",
+        "mean_abs_shap": 0.0016508224834752444
+      },
+      {
+        "rank": 18,
+        "feature": "medical_specialty_InternalMedicine",
+        "mean_abs_shap": 0.0015133114835977626
+      },
+      {
+        "rank": 19,
+        "feature": "max_glu_serum_>300",
+        "mean_abs_shap": 0.0012865311559954297
+      },
+      {
+        "rank": 20,
+        "feature": "insulin_Up",
+        "mean_abs_shap": 0.001236419076885672
+      },
+      {
+        "rank": 21,
+        "feature": "insulin_No",
+        "mean_abs_shap": 0.0012164074769441754
+      },
+      {
+        "rank": 22,
+        "feature": "age_[70-80)",
+        "mean_abs_shap": 0.0012151782110448157
+      },
+      {
+        "rank": 23,
+        "feature": "metformin_Steady",
+        "mean_abs_shap": 0.0012091275814908693
+      },
+      {
+        "rank": 24,
+        "feature": "age_[90-100)",
+        "mean_abs_shap": 0.001196493719377153
+      },
+      {
+        "rank": 25,
+        "feature": "age_[60-70)",
+        "mean_abs_shap": 0.0011588424255185698
+      },
+      {
+        "rank": 26,
+        "feature": "medical_specialty_Surgery-General",
+        "mean_abs_shap": 0.0011371957364268083
+      },
+      {
+        "rank": 27,
+        "feature": "age_[30-40)",
+        "mean_abs_shap": 0.0011360556542882416
+      },
+      {
+        "rank": 28,
+        "feature": "admission_type_id_Not Available",
+        "mean_abs_shap": 0.0011309581023197463
+      },
+      {
+        "rank": 29,
+        "feature": "A1Cresult_>8",
+        "mean_abs_shap": 0.0011239732706338395
+      },
+      {
+        "rank": 30,
+        "feature": "insulin_Steady",
+        "mean_abs_shap": 0.0010941231069465363
+      }
+    ]
+  },
+  "lime_n_samples": 5,
+  "governance_summary": {
+    "total_checks": 29,
+    "passed": 27,
+    "failed": 2,
+    "critical_failures": 0,
+    "compliance_rate": 93.1
+  }
+}

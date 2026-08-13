@@ -1,0 +1,324 @@
+{
+  "timestamp": "2026-08-13 16:50:16",
+  "config": {
+    "metadata": {
+      "project": "Marco híbrido de gobernanza para IA en decisiones clínicas — Colombia",
+      "version": "0.1.0",
+      "authors": [
+        "Juan José Torres Mojica",
+        "Luis Miguel Cipagauta Pardo"
+      ],
+      "institution": "Universidad Santo Tomás, Tunja",
+      "regulatory_alignment": [
+        "Ley 1581/2012 — Habeas Data",
+        "CONPES 4144/2025 — Política Nacional de IA",
+        "Ley 1751/2015 — Ley Estatutaria de Salud"
+      ]
+    },
+    "privacy": {
+      "target_epsilon": 5.0,
+      "target_delta": 1e-05,
+      "max_grad_norm": 1.0,
+      "epsilon_alert_threshold": 5.5,
+      "audit_log_required": true
+    },
+    "fairness": {
+      "max_dp_difference": 0.1,
+      "max_eo_difference": 0.1,
+      "sensitive_attributes": [
+        "race",
+        "gender",
+        "region",
+        "stratum"
+      ],
+      "intersectional_audits": [
+        [
+          "race",
+          "stratum"
+        ],
+        [
+          "gender",
+          "region"
+        ]
+      ],
+      "max_intersectional_disparity": 0.15,
+      "on_violation": "flag_and_report"
+    },
+    "explainability": {
+      "shap": {
+        "required": true,
+        "min_top_k_features": 10,
+        "max_explanation_time_sec": 5
+      },
+      "lime": {
+        "required": true,
+        "min_num_features_shown": 5
+      },
+      "min_shap_lime_consistency": 3
+    },
+    "federated_learning": {
+      "aggregation_strategy": "FedAvg",
+      "min_clients_per_round": 3,
+      "min_local_samples": 500,
+      "raw_data_transmission": false,
+      "verify_model_hash_per_round": true
+    },
+    "model_utility": {
+      "min_auroc": 0.6,
+      "min_auprc": 0.25,
+      "min_recall_positive_class": 0.3,
+      "max_utility_loss_vs_baseline_auroc": 0.1
+    },
+    "documentation": {
+      "model_card_required": true,
+      "data_sheet_required": true,
+      "decision_log_required": true,
+      "reproducibility": {
+        "seed_fixed": true,
+        "dependency_versions_locked": true,
+        "training_data_hash": true
+      }
+    }
+  },
+  "summary": {
+    "total_checks": 29,
+    "passed": 27,
+    "failed": 2,
+    "critical_failures": 0,
+    "compliance_rate": 93.1
+  },
+  "checks": [
+    {
+      "component": "privacy",
+      "check": "epsilon_dentro_umbral (target=1.0)",
+      "expected": "< 5.5",
+      "actual": 0.995,
+      "passed": true,
+      "severity": "critical"
+    },
+    {
+      "component": "privacy",
+      "check": "epsilon_dentro_umbral (target=5.0)",
+      "expected": "< 5.5",
+      "actual": 4.996,
+      "passed": true,
+      "severity": "critical"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | DP diff (race)",
+      "expected": "<= 0.1",
+      "actual": 0.0193,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | EO diff (race)",
+      "expected": "<= 0.1",
+      "actual": 0.0683,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | DP diff (gender)",
+      "expected": "<= 0.1",
+      "actual": 0.002,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | EO diff (gender)",
+      "expected": "<= 0.1",
+      "actual": 0.0107,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | DP diff (region)",
+      "expected": "<= 0.1",
+      "actual": 0.0236,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | EO diff (region)",
+      "expected": "<= 0.1",
+      "actual": 0.0381,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | DP diff (stratum)",
+      "expected": "<= 0.1",
+      "actual": 0.0469,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | EO diff (stratum)",
+      "expected": "<= 0.1",
+      "actual": 0.0682,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | Δ interseccional (race × stratum)",
+      "expected": "<= 0.15",
+      "actual": 0.1442,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Baseline Centralizado | Δ interseccional (gender × region)",
+      "expected": "<= 0.15",
+      "actual": 0.0396,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | DP diff (race)",
+      "expected": "<= 0.1",
+      "actual": 0.0306,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | EO diff (race)",
+      "expected": "<= 0.1",
+      "actual": 0.1336,
+      "passed": false,
+      "severity": "high"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | DP diff (gender)",
+      "expected": "<= 0.1",
+      "actual": 0.0037,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | EO diff (gender)",
+      "expected": "<= 0.1",
+      "actual": 0.0081,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | DP diff (region)",
+      "expected": "<= 0.1",
+      "actual": 0.0139,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | EO diff (region)",
+      "expected": "<= 0.1",
+      "actual": 0.0695,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | DP diff (stratum)",
+      "expected": "<= 0.1",
+      "actual": 0.0578,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | EO diff (stratum)",
+      "expected": "<= 0.1",
+      "actual": 0.0649,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | Δ interseccional (race × stratum)",
+      "expected": "<= 0.15",
+      "actual": 0.1977,
+      "passed": false,
+      "severity": "high"
+    },
+    {
+      "component": "fairness",
+      "check": "Federado sin DP | Δ interseccional (gender × region)",
+      "expected": "<= 0.15",
+      "actual": 0.0449,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "explainability",
+      "check": "SHAP top-K features",
+      "expected": ">= 10",
+      "actual": 30,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "explainability",
+      "check": "LIME número de explicaciones",
+      "expected": ">= 1",
+      "actual": 5,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "federated_learning",
+      "check": "hospitales_por_ronda",
+      "expected": ">= 3",
+      "actual": 10,
+      "passed": true,
+      "severity": "critical"
+    },
+    {
+      "component": "federated_learning",
+      "check": "raw_data_transmission",
+      "expected": "false",
+      "actual": "false (arquitectura)",
+      "passed": true,
+      "severity": "critical"
+    },
+    {
+      "component": "model_utility",
+      "check": "AUROC federado",
+      "expected": ">= 0.6",
+      "actual": 0.6647,
+      "passed": true,
+      "severity": "high"
+    },
+    {
+      "component": "model_utility",
+      "check": "AUPRC federado",
+      "expected": ">= 0.25",
+      "actual": 0.3175,
+      "passed": true,
+      "severity": "normal"
+    },
+    {
+      "component": "model_utility",
+      "check": "pérdida AUROC vs baseline",
+      "expected": "<= 0.1",
+      "actual": 0.0009,
+      "passed": true,
+      "severity": "normal"
+    }
+  ]
+}

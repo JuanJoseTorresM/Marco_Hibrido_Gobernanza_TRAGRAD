@@ -1,0 +1,287 @@
+{
+  "experiment": "lime_local_explanations",
+  "model": "federated_model.pt",
+  "n_samples": 5,
+  "explanations": [
+    {
+      "instance_idx": 360,
+      "predicted_probability": {
+        "no_readmit": 0.36767736077308655,
+        "readmit_30d": 0.6323226094245911
+      },
+      "predicted_class": 1,
+      "patient_attributes": {
+        "race": "Caucasian",
+        "gender": "Female",
+        "region": "Oriente",
+        "stratum": "2"
+      },
+      "top_contributing_features": [
+        {
+          "feature_rule": "num_lab_procedures > 0.70",
+          "weight": 0.07957241747786163
+        },
+        {
+          "feature_rule": "age_[20-30) <= 0.00",
+          "weight": 0.0554751813168468
+        },
+        {
+          "feature_rule": "num_medications > 0.64",
+          "weight": 0.052240887334672324
+        },
+        {
+          "feature_rule": "0.10 < number_diagnoses <= 0.76",
+          "weight": 0.03475445543098917
+        },
+        {
+          "feature_rule": "metformin_Up <= 0.00",
+          "weight": 0.03317990918915207
+        },
+        {
+          "feature_rule": "-0.36 < number_inpatient <= 0.57",
+          "weight": 0.031869084812827825
+        },
+        {
+          "feature_rule": "age_[90-100) <= 0.00",
+          "weight": 0.03125603124828468
+        },
+        {
+          "feature_rule": "max_glu_serum_Norm <= 0.00",
+          "weight": 0.02389858825179849
+        },
+        {
+          "feature_rule": "medical_specialty_Emergency/Trauma <= 0.00",
+          "weight": 0.023652451276280993
+        },
+        {
+          "feature_rule": "admission_type_id_Newborn <= 0.00",
+          "weight": 0.023472083636914803
+        }
+      ]
+    },
+    {
+      "instance_idx": 17276,
+      "predicted_probability": {
+        "no_readmit": 0.47189953923225403,
+        "readmit_30d": 0.5281004309654236
+      },
+      "predicted_class": 1,
+      "patient_attributes": {
+        "race": "AfricanAmerican",
+        "gender": "Male",
+        "region": "Norte",
+        "stratum": "1"
+      },
+      "top_contributing_features": [
+        {
+          "feature_rule": "age_[20-30) <= 0.00",
+          "weight": 0.06828583054160609
+        },
+        {
+          "feature_rule": "age_[10-20) <= 0.00",
+          "weight": 0.060816190640244634
+        },
+        {
+          "feature_rule": "0.10 < number_diagnoses <= 0.76",
+          "weight": 0.051269330934902546
+        },
+        {
+          "feature_rule": "number_inpatient <= -0.36",
+          "weight": -0.046171958413243175
+        },
+        {
+          "feature_rule": "admission_type_id_Not Available <= 0.00",
+          "weight": 0.03413571311210568
+        },
+        {
+          "feature_rule": "age_[40-50) <= 0.00",
+          "weight": 0.03322151826356853
+        },
+        {
+          "feature_rule": "-0.02 < num_lab_procedures <= 0.70",
+          "weight": 0.02650542856686066
+        },
+        {
+          "feature_rule": "max_glu_serum_>300 <= 0.00",
+          "weight": -0.02166722915280319
+        },
+        {
+          "feature_rule": "medical_specialty_Surgery-General <= 0.00",
+          "weight": 0.018959093275185943
+        },
+        {
+          "feature_rule": "age_[90-100) <= 0.00",
+          "weight": 0.017888768824549837
+        }
+      ]
+    },
+    {
+      "instance_idx": 19092,
+      "predicted_probability": {
+        "no_readmit": 0.47819122672080994,
+        "readmit_30d": 0.5218088030815125
+      },
+      "predicted_class": 1,
+      "patient_attributes": {
+        "race": "Caucasian",
+        "gender": "Male",
+        "region": "Oriente",
+        "stratum": "3"
+      },
+      "top_contributing_features": [
+        {
+          "feature_rule": "age_[20-30) <= 0.00",
+          "weight": 0.06384931658150574
+        },
+        {
+          "feature_rule": "number_inpatient <= -0.36",
+          "weight": -0.05201048590291378
+        },
+        {
+          "feature_rule": "metformin_Up <= 0.00",
+          "weight": -0.0420607365780468
+        },
+        {
+          "feature_rule": "admission_type_id_Newborn <= 0.00",
+          "weight": 0.0417978715210825
+        },
+        {
+          "feature_rule": "medical_specialty_Surgery-General <= 0.00",
+          "weight": 0.037502729663903236
+        },
+        {
+          "feature_rule": "-0.01 < time_in_hospital <= 0.77",
+          "weight": 0.030364376416817707
+        },
+        {
+          "feature_rule": "age_[40-50) <= 0.00",
+          "weight": 0.030009932555767102
+        },
+        {
+          "feature_rule": "0.02 < num_medications <= 0.64",
+          "weight": 0.02629306953570819
+        },
+        {
+          "feature_rule": "medical_specialty_Other <= 0.00",
+          "weight": 0.02056472989576583
+        },
+        {
+          "feature_rule": "age_[10-20) <= 0.00",
+          "weight": 0.012287711125840504
+        }
+      ]
+    },
+    {
+      "instance_idx": 15671,
+      "predicted_probability": {
+        "no_readmit": 0.3027726709842682,
+        "readmit_30d": 0.6972273588180542
+      },
+      "predicted_class": 1,
+      "patient_attributes": {
+        "race": "Caucasian",
+        "gender": "Female",
+        "region": "Centro",
+        "stratum": "1"
+      },
+      "top_contributing_features": [
+        {
+          "feature_rule": "age_[20-30) <= 0.00",
+          "weight": 0.07908517325823662
+        },
+        {
+          "feature_rule": "num_lab_procedures > 0.70",
+          "weight": 0.07188325588674402
+        },
+        {
+          "feature_rule": "admission_type_id_Newborn <= 0.00",
+          "weight": 0.06887621179443566
+        },
+        {
+          "feature_rule": "number_diagnoses > 0.76",
+          "weight": 0.06783969696003239
+        },
+        {
+          "feature_rule": "num_medications > 0.64",
+          "weight": 0.06747206167758893
+        },
+        {
+          "feature_rule": "time_in_hospital > 0.77",
+          "weight": 0.048519437733429434
+        },
+        {
+          "feature_rule": "number_inpatient > 0.57",
+          "weight": 0.04788237607789174
+        },
+        {
+          "feature_rule": "medical_specialty_Surgery-General <= 0.00",
+          "weight": 0.042997417379448705
+        },
+        {
+          "feature_rule": "age_[10-20) <= 0.00",
+          "weight": 0.04260018681148323
+        },
+        {
+          "feature_rule": "admission_type_id_Not Available <= 0.00",
+          "weight": 0.024298836032938784
+        }
+      ]
+    },
+    {
+      "instance_idx": 8442,
+      "predicted_probability": {
+        "no_readmit": 0.3942389488220215,
+        "readmit_30d": 0.6057610511779785
+      },
+      "predicted_class": 1,
+      "patient_attributes": {
+        "race": "Caucasian",
+        "gender": "Male",
+        "region": "Norte",
+        "stratum": "4"
+      },
+      "top_contributing_features": [
+        {
+          "feature_rule": "age_[10-20) <= 0.00",
+          "weight": 0.0891123795286519
+        },
+        {
+          "feature_rule": "number_diagnoses > 0.76",
+          "weight": 0.06981326746890448
+        },
+        {
+          "feature_rule": "time_in_hospital > 0.77",
+          "weight": 0.055465638699642945
+        },
+        {
+          "feature_rule": "number_inpatient > 0.57",
+          "weight": 0.05141196099485569
+        },
+        {
+          "feature_rule": "medical_specialty_Emergency/Trauma <= 0.00",
+          "weight": 0.02617283847753994
+        },
+        {
+          "feature_rule": "age_[20-30) <= 0.00",
+          "weight": 0.025837582028706035
+        },
+        {
+          "feature_rule": "metformin_Up <= 0.00",
+          "weight": 0.024106013987141392
+        },
+        {
+          "feature_rule": "medical_specialty_Surgery-General <= 0.00",
+          "weight": 0.020519460687800174
+        },
+        {
+          "feature_rule": "0.02 < num_medications <= 0.64",
+          "weight": 0.02031497997491307
+        },
+        {
+          "feature_rule": "-0.69 < num_lab_procedures <= -0.02",
+          "weight": -0.014987641064229031
+        }
+      ]
+    }
+  ]
+}

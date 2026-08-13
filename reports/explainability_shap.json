@@ -1,0 +1,160 @@
+{
+  "experiment": "shap_global_analysis",
+  "model": "federated_model.pt",
+  "shap_analysis": {
+    "n_background": 100,
+    "n_explained": 200,
+    "top_features": [
+      {
+        "rank": 1,
+        "feature": "num_lab_procedures",
+        "mean_abs_shap": 0.02796534275431902
+      },
+      {
+        "rank": 2,
+        "feature": "number_diagnoses",
+        "mean_abs_shap": 0.02669654884170149
+      },
+      {
+        "rank": 3,
+        "feature": "num_medications",
+        "mean_abs_shap": 0.020798211655433246
+      },
+      {
+        "rank": 4,
+        "feature": "time_in_hospital",
+        "mean_abs_shap": 0.01880396014696755
+      },
+      {
+        "rank": 5,
+        "feature": "number_inpatient",
+        "mean_abs_shap": 0.013819710625284974
+      },
+      {
+        "rank": 6,
+        "feature": "number_emergency",
+        "mean_abs_shap": 0.01055459536921261
+      },
+      {
+        "rank": 7,
+        "feature": "number_outpatient",
+        "mean_abs_shap": 0.006527018721889495
+      },
+      {
+        "rank": 8,
+        "feature": "num_procedures",
+        "mean_abs_shap": 0.005413362387311129
+      },
+      {
+        "rank": 9,
+        "feature": "medical_specialty_Unknown",
+        "mean_abs_shap": 0.002773122662114069
+      },
+      {
+        "rank": 10,
+        "feature": "age_[40-50)",
+        "mean_abs_shap": 0.0022198370849994815
+      },
+      {
+        "rank": 11,
+        "feature": "age_[20-30)",
+        "mean_abs_shap": 0.0022110912383834012
+      },
+      {
+        "rank": 12,
+        "feature": "diabetesMed_Yes",
+        "mean_abs_shap": 0.002162234835971461
+      },
+      {
+        "rank": 13,
+        "feature": "admission_type_id_Emergency",
+        "mean_abs_shap": 0.0019859547997425593
+      },
+      {
+        "rank": 14,
+        "feature": "admission_type_id_Urgent",
+        "mean_abs_shap": 0.0018209659781888222
+      },
+      {
+        "rank": 15,
+        "feature": "age_[10-20)",
+        "mean_abs_shap": 0.0017264742887720492
+      },
+      {
+        "rank": 16,
+        "feature": "medical_specialty_Emergency/Trauma",
+        "mean_abs_shap": 0.0016601148777174264
+      },
+      {
+        "rank": 17,
+        "feature": "medical_specialty_Family/GeneralPractice",
+        "mean_abs_shap": 0.0016508224834752444
+      },
+      {
+        "rank": 18,
+        "feature": "medical_specialty_InternalMedicine",
+        "mean_abs_shap": 0.0015133114835977626
+      },
+      {
+        "rank": 19,
+        "feature": "max_glu_serum_>300",
+        "mean_abs_shap": 0.0012865311559954297
+      },
+      {
+        "rank": 20,
+        "feature": "insulin_Up",
+        "mean_abs_shap": 0.001236419076885672
+      },
+      {
+        "rank": 21,
+        "feature": "insulin_No",
+        "mean_abs_shap": 0.0012164074769441754
+      },
+      {
+        "rank": 22,
+        "feature": "age_[70-80)",
+        "mean_abs_shap": 0.0012151782110448157
+      },
+      {
+        "rank": 23,
+        "feature": "metformin_Steady",
+        "mean_abs_shap": 0.0012091275814908693
+      },
+      {
+        "rank": 24,
+        "feature": "age_[90-100)",
+        "mean_abs_shap": 0.001196493719377153
+      },
+      {
+        "rank": 25,
+        "feature": "age_[60-70)",
+        "mean_abs_shap": 0.0011588424255185698
+      },
+      {
+        "rank": 26,
+        "feature": "medical_specialty_Surgery-General",
+        "mean_abs_shap": 0.0011371957364268083
+      },
+      {
+        "rank": 27,
+        "feature": "age_[30-40)",
+        "mean_abs_shap": 0.0011360556542882416
+      },
+      {
+        "rank": 28,
+        "feature": "admission_type_id_Not Available",
+        "mean_abs_shap": 0.0011309581023197463
+      },
+      {
+        "rank": 29,
+        "feature": "A1Cresult_>8",
+        "mean_abs_shap": 0.0011239732706338395
+      },
+      {
+        "rank": 30,
+        "feature": "insulin_Steady",
+        "mean_abs_shap": 0.0010941231069465363
+      }
+    ]
+  }
+}

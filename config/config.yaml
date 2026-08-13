@@ -1,0 +1,136 @@
+# =============================================================================
+# CONFIGURACIÓN DE GOBERNANZA DEL MARCO HÍBRIDO
+# =============================================================================
+# Archivo de configuración declarativa que define los umbrales aceptables
+# para cada componente del marco.
+#
+# Este es el elemento DIFERENCIADOR del marco híbrido frente a la literatura
+# revisada en la Fase 1: convierte requisitos regulatorios y éticos en
+# criterios cuantificables y auditables automáticamente.
+#
+# Alineación normativa:
+#   - Ley 1581 de 2012 (Habeas Data)
+#   - CONPES 4144 de 2025 (Política Nacional de IA)
+#   - Ley 1751 de 2015 (Ley Estatutaria de Salud)
+#   - Recomendaciones WHO sobre gobernanza de IA en salud (2021)
+# =============================================================================
+
+metadata:
+  project: "Marco híbrido de gobernanza para IA en decisiones clínicas — Colombia"
+  version: "0.1.0"
+  authors: ["Juan José Torres Mojica", "Luis Miguel Cipagauta Pardo"]
+  institution: "Universidad Santo Tomás, Tunja"
+  regulatory_alignment:
+    - "Ley 1581/2012 — Habeas Data"
+    - "CONPES 4144/2025 — Política Nacional de IA"
+    - "Ley 1751/2015 — Ley Estatutaria de Salud"
+
+# =============================================================================
+# COMPONENTE 1: PRIVACIDAD DIFERENCIAL
+# =============================================================================
+privacy:
+  # Presupuesto de privacidad diferencial
+  # Rango declarado en propuesta: ε ∈ [1.0, 5.0]
+  # Menor ε = mayor privacidad, menor utilidad
+  target_epsilon: 5.0        # Presupuesto máximo permitido
+  target_delta: 1.0e-5       # Probabilidad de fuga aceptable
+  max_grad_norm: 1.0         # Cota de gradiente para clipping
+
+  # Umbral de alerta: si ε excede este valor, marcar violación de gobernanza
+  epsilon_alert_threshold: 5.5
+
+  # Registro obligatorio en pista de auditoría
+  audit_log_required: true
+
+# =============================================================================
+# COMPONENTE 2: EQUIDAD (Fairlearn)
+# =============================================================================
+fairness:
+  # Diferencia máxima aceptable entre subgrupos demográficos
+  # Métricas: demographic parity difference, equalized odds difference
+  max_dp_difference: 0.10          # 10 puntos porcentuales
+  max_eo_difference: 0.10          # 10 puntos porcentuales
+
+  # Atributos sensibles a auditar (individualmente)
+  sensitive_attributes:
+    - race
+    - gender
+    - region
+    - stratum
+
+  # Intersecciones críticas a auditar
+  intersectional_audits:
+    - [race, stratum]         # Raza × nivel socioeconómico
+    - [gender, region]        # Género × región geográfica
+
+  # Umbral para alerta en interseccionalidad
+  max_intersectional_disparity: 0.15
+
+  # Acción ante violación
+  on_violation: "flag_and_report"   # opciones: flag_and_report, block, retrain
+
+# =============================================================================
+# COMPONENTE 3: EXPLICABILIDAD
+# =============================================================================
+explainability:
+  # Requisitos SHAP
+  shap:
+    required: true
+    min_top_k_features: 10          # Top-K features debe reportarse siempre
+    max_explanation_time_sec: 5     # Tiempo máximo para generar explicación
+
+  # Requisitos LIME (para casos individuales de alta consecuencia)
+  lime:
+    required: true
+    min_num_features_shown: 5       # Mostrar al menos 5 features
+
+  # Consistencia entre SHAP y LIME (mínimo de features compartidos en top-10)
+  min_shap_lime_consistency: 3
+
+# =============================================================================
+# COMPONENTE 4: APRENDIZAJE FEDERADO
+# =============================================================================
+federated_learning:
+  # Estrategia de agregación
+  aggregation_strategy: "FedAvg"    # opciones: FedAvg, FedProx, FedAdam
+
+  # Requisitos mínimos por ronda
+  min_clients_per_round: 3          # Mínimo hospitales para agregar
+  min_local_samples: 500            # Mínimo de muestras por hospital
+
+  # Los datos crudos NUNCA salen del nodo (requisito Habeas Data)
+  raw_data_transmission: false      # NUNCA cambiar a true
+
+  # Verificación de integridad
+  verify_model_hash_per_round: true
+
+# =============================================================================
+# COMPONENTE 5: UTILIDAD MÍNIMA DEL MODELO
+# =============================================================================
+model_utility:
+  # Métricas mínimas para que el modelo sea desplegable en clínica
+  min_auroc: 0.60                   # Mejor que azar significativamente
+  min_auprc: 0.25                   # Precisión-recall aceptable para desbalance
+  min_recall_positive_class: 0.30   # No perder muchos casos positivos
+
+  # Pérdida máxima aceptable vs baseline centralizado
+  max_utility_loss_vs_baseline_auroc: 0.10
+
+# =============================================================================
+# DOCUMENTACIÓN OBLIGATORIA (para auditoría regulatoria)
+# =============================================================================
+documentation:
+  # Model card (Google AI standard)
+  model_card_required: true
+
+  # Data sheet (Gebru et al. 2018)
+  data_sheet_required: true
+
+  # Registro de decisiones de gobernanza
+  decision_log_required: true
+
+  # Trazabilidad completa
+  reproducibility:
+    seed_fixed: true
+    dependency_versions_locked: true
+    training_data_hash: true
